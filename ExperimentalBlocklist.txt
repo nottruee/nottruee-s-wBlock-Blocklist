@@ -1,0 +1,7 @@
+! Title: nottruee’s experimental blocklist
+! Description: experimental rules
+
+! perplexity
+perplexity.ai##div.fixed > div.relative
+perplexity.ai##div.relative.w-full.grow
+perplexity.ai##div[id^="radix"][role="dialog"]
