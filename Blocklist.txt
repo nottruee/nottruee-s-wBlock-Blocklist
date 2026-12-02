@@ -567,9 +567,3 @@
 ##iframe[src*="vk.ru/rtrg"]
 ##[id*="vk-pixel"]
 ##[class*="vk-pixel"]
-
-
-! perplexity
-! perplexity.ai##div.fixed > div.relative
-! perplexity.ai##div.relative.w-full.grow
-! perplexity.ai##div[id^="radix"][role="dialog"]
