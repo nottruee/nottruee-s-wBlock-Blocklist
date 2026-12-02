@@ -1,5 +1,7 @@
 ! Title: nottruee's wBlock Blocklist 
 ! Description: basic adblocking 
+
+
 ! ===========================================================
 ! SECTION 1: NETWORK BLOCKING (Scripts & Trackers)
 ! ============================================================
