@@ -8,7 +8,7 @@ perplexity.ai##div[id^="radix"][role="dialog"]
 
 ! pinterest
 ! it works it doesnt work well but it works
-pinterest.com##div[data-grid-item="true"]:has(a[aria-label]:not([aria-label$="pin page"]))
+pinterest.com##div[data-grid-item="true"]:has(a[aria-label]:not([aria-label$="pin page"]):not([data-test-id="pin-card-hover-overlay"] *))
 
 ! twittr
 ! IM RETAEADWD(ai fix)
