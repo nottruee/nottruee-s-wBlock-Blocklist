@@ -13,3 +13,4 @@ pinterest.com##div[data-grid-item="true"]:has(a[aria-label]:not([aria-label$="pi
 ! twittr
 ! IM RETAEADWD(ai fix)
 x.com##aside:has(a[href^="/i/jf/onboarding/web"])
+x.com##button:has(> span:has-text(Scan to get the app))
