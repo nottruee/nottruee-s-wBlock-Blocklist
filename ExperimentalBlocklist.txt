@@ -5,3 +5,6 @@
 perplexity.ai##div.fixed > div.relative
 perplexity.ai##div.relative.w-full.grow
 perplexity.ai##div[id^="radix"][role="dialog"]
+
+! pinterest
+pinterest.com##div[data-grid-item="true"]:has(a[aria-label*="doubleclick"])
