@@ -8,5 +8,8 @@ perplexity.ai##div[id^="radix"][role="dialog"]
 
 ! pinterest
 ! it works it doesnt work well but it works
-! pinterest.com##div[data-grid-item="true"]:has(a[aria-label]:not([aria-label$="pin page"]))
-pinterest.com##PARENT_SELECTOR:has(> div[data-grid-item="true"]:has(a[aria-label]:not([aria-label$="pin page"]))):remove()
+pinterest.com##div[data-grid-item="true"]:has(a[aria-label]:not([aria-label$="pin page"]))
+
+! twittr
+! IM RETAEADWD(ai fix)
+x.com##div[data-cm-killed="true"]:style(display:block!important;visibility:visible!important;pointer-events:auto!important;opacity:1!important)
