@@ -12,4 +12,4 @@ pinterest.com##div[data-grid-item="true"]:has(a[aria-label]:not([aria-label$="pi
 
 ! twittr
 ! IM RETAEADWD(ai fix)
-x.com##div[data-cm-killed="true"]:style(display:block!important;visibility:visible!important;pointer-events:auto!important;opacity:1!important)
+x.com##aside:has(a[href^="/i/jf/onboarding/web"])
