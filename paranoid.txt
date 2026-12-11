@@ -1,0 +1,8 @@
+! Title: nottruee's paranoid Blocklist 
+! Description: paranoia
+
+/\.[a-z0-9]{12,}(\?|$)/$all
+
+! github allow downloading dylibs because some are going to be legit and tweaks are good
+@@/^https:\/\/([a-z]+\.)?github\.com\/.*\.dylib(\?|$)/$all
+@@/^https:\/\/(raw|objects)\.githubusercontent\.com\/.*\.dylib(\?|$)/$all
