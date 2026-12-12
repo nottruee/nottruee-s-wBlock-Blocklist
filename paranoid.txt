@@ -2,6 +2,13 @@
 ! Description: paranoia
 
 /\.[a-z0-9]{12,}(\?|$)/$all
+! this should block some payloads if they are for some reason downloaded with safari
+/*.dylib$all
+
+! yes
+*Stage1_*.js*$xmlhttprequest
+*Stage2_*.js*$xmlhttprequest
+*Stage3_*.js*$xmlhttprequest
 
 ! github allow downloading dylibs because some are going to be legit and tweaks are good
 @@/^https:\/\/([a-z]+\.)?github\.com\/.*\.dylib(\?|$)/$all
