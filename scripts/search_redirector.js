@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Search Redirector
-// @namespace    http://tampermonkey.net/
+// @namespace    https://github.com/nottruee/nottruee-s-wBlock-Blocklist
 // @version      1.1.4
 // @description  Redirects Google searches to brave 
 // @author       nottrue
