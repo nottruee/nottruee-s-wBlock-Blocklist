@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Search Redirector
 // @namespace    https://github.com/nottruee/nottruee-s-wBlock-Blocklist
-// @version      1.1.7
+// @version      1.1.8
 // @description  Redirects Google searches to brave 
 // @author       nottrue
 // @match        *://*/*
@@ -17,21 +17,27 @@ function addSetting() {
     const template = target.querySelector("section");
     if (!template) return;
 
+    const cls = (sel, fallback) => template.querySelector(sel)?.className?.trim() || fallback;
+
     const row = document.createElement("section");
     row.id = ID;
     row.className = template.className;
-    row.innerHTML = `<div class="info">
-                <div class="text"><h3>Redirector</h3></div>
-            </div>
-            <div class="control">
-                <label><input type="checkbox"></label>
-            </div>`;
-            target.appendChild(row);
+    row.innerHTML = `  <div class="${cls(".info", "info")}">
+    <div class="${cls(".text", "text")}">
+      <h3 class="${cls("h3", "")}">Redirector</h3>
+    </div>
+  </div>
+  <div class="${cls(".control", "control")}">
+    <label><input type="checkbox"></label>
+  </div>`;
+  target.appendChild(row);
 }
 (function() {
     'use strict';
 
-    if (window.location.hostname === "www.google.com") { // check for hostname for later
+    var hostname = window.location.hostname;
+
+    if (hostname === "www.google.com") { // check for hostname for later
 
     const urlParams = new URLSearchParams(window.location.search);
     const searchQuery = urlParams.get('q');
@@ -46,7 +52,7 @@ function addSetting() {
     window.location.replace(targetUrl);
 }
 else {
-    if (window.location.hostname === "search.brave.com") { //ywah
+    if (hostname === "search.brave.com") { //ywah
         const observer = new MutationObserver(addSetting);
         observer.observe(document.body, { childList: true, subtree: true });
         addSetting();
