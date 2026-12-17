@@ -1,5 +1,6 @@
 ! Title: nottruee's paranoid Blocklist 
 ! Description: paranoia
+! Version: 1.0.0 r
 
 /\.[a-z0-9]{12,}(\?|$)/$all
 ! this should block some payloads if they are for some reason downloaded with safari

@@ -1,5 +1,6 @@
 ! Title: nottruee's wBlock Blocklist 
 ! Description: basic adblocking 
+! Version: 1.0.0
 
 
 ! ===========================================================
