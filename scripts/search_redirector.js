@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Search Redirector
 // @namespace    https://github.com/nottruee/nottruee-s-wBlock-Blocklist
-// @version      1.1.6
+// @version      1.1.7
 // @description  Redirects Google searches to brave 
 // @author       nottrue
 // @match        *://*/*
@@ -11,6 +11,7 @@
 
 function addSetting() {
     const target=document.querySelector("#settings-contextmenu")?.querySelector(".card");
+    const ID = "redirector-setting";
 
     if (!target || target.querySelector(`#${ID}`)) return;
     const template = target.querySelector("section");
@@ -46,7 +47,8 @@ function addSetting() {
 }
 else {
     if (window.location.hostname === "search.brave.com") { //ywah
-        new MutationObserver(addSetting).observe(document.body, { childList: true, subtree: true });
+        const observer = new MutationObserver(addSetting);
+        observer.observe(document.body, { childList: true, subtree: true });
         addSetting();
     }
 }
