@@ -1,16 +1,18 @@
 // ==UserScript==
 // @name         Search Redirector
 // @namespace    http://tampermonkey.net/
-// @version      1.1.3
+// @version      1.1.4
 // @description  Redirects Google searches to brave 
 // @author       nottrue
-// @match        *://www.google.com/*
+// @match        *://*/*
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
 
 (function() {
     'use strict';
+
+    if (window.location.hostname.contains("www.google.com")) { // check for hostname for later
 
     const urlParams = new URLSearchParams(window.location.search);
     const searchQuery = urlParams.get('q');
@@ -23,4 +25,5 @@
         targetUrl += `?q=${encodeURIComponent(searchQuery)}`;
     }
     window.location.replace(targetUrl);
+}
 })();
