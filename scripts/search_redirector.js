@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Search Redirector
 // @namespace    https://github.com/nottruee/nottruee-s-wBlock-Blocklist
-// @version      1.1.5
+// @version      1.1.6
 // @description  Redirects Google searches to brave 
 // @author       nottrue
 // @match        *://*/*
