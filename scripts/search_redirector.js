@@ -25,6 +25,7 @@ function addSetting() {
             <div class="control">
                 <label><input type="checkbox"></label>
             </div>`;
+            target.appendChild(row);
 }
 (function() {
     'use strict';
