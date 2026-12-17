@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Search Redirector
 // @namespace    https://github.com/nottruee/nottruee-s-wBlock-Blocklist
-// @version      1.1.4
+// @version      1.1.5
 // @description  Redirects Google searches to brave 
 // @author       nottrue
 // @match        *://*/*
@@ -9,10 +9,27 @@
 // @grant        none
 // ==/UserScript==
 
+function addSetting() {
+    const target=document.querySelector("#settings-contextmenu")?.querySelector(".card");
+
+    if (!target || target.querySelector(`#${ID}`)) return;
+    const template = target.querySelector("section");
+    if (!template) return;
+
+    const row = document.createElement("section");
+    row.id = ID;
+    row.className = template.className;
+    row.innerHTML = `<div class="info">
+                <div class="text"><h3>Redirector</h3></div>
+            </div>
+            <div class="control">
+                <label><input type="checkbox"></label>
+            </div>`;
+}
 (function() {
     'use strict';
 
-    if (window.location.hostname.contains("www.google.com")) { // check for hostname for later
+    if (window.location.hostname === "www.google.com") { // check for hostname for later
 
     const urlParams = new URLSearchParams(window.location.search);
     const searchQuery = urlParams.get('q');
@@ -25,5 +42,11 @@
         targetUrl += `?q=${encodeURIComponent(searchQuery)}`;
     }
     window.location.replace(targetUrl);
+}
+else {
+    if (window.location.hostname === "search.brave.com") { //ywah
+        new MutationObserver(addSetting).observe(document.body, { childList: true, subtree: true });
+        addSetting();
+    }
 }
 })();
