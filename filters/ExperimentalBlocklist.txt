@@ -15,3 +15,21 @@ pinterest.com##div[data-grid-item="true"]:has(a[aria-label]:not([aria-label$="pi
 ! IM RETAEADWD(ai fix)
 x.com##aside:has(a[href^="/i/jf/onboarding/web"])
 x.com##button:has(> span:has-text(Scan to get the app))
+
+! Vidstur GLM for quicker response: 
+! bundles on 2026-12-18: the preroll on video/embed pages is the ONLY ad surface
+! (no feed ads, no sidebar banners, no live-stream ads, no adblock wall). The
+! player's own code falls back to direct playback when /ads/preroll fails.
+!
+! PRIMARY — kill every endpoint under /ads/ (preroll lookup + view/skip/click/
+! watch-time telemetry). Site takes its own "no ad" path and plays immediately.
+||vidstur.com/ads/^$xhr,important
+! COSMETIC BACKUP — in case an ad overlay ever still renders (future code
+! changes or "?adpreview" debug mode), make it invisible and unclickable
+vidstur.com##.preroll-overlay
+vidstur.com##[class*="preroll"]
+! POLISH — hide the "Advertise" entry in the nav (links to their ad marketplace)
+vidstur.com##.language:has-text(Advertise)
+! NOTE: the ad MP4s under /media/ads-light/ are deliberately NOT blocked —
+! if the API ever returned an ad but its media 404'd, the player could hang
+! on a black screen. The network block above already prevents that state.
