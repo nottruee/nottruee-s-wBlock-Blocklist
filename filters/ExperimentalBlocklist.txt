@@ -1,6 +1,6 @@
 ! Title: nottruee’s experimental blocklist
 ! Description: experimental rules
-! Version: 1.0.1
+! Version: 1.0.2
 
 ! perplexity
 perplexity.ai##div.fixed > div.relative
